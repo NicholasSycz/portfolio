@@ -6,8 +6,17 @@ interface NavbarProps {
   toggleTheme: () => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ isDarkTheme, toggleTheme }) => {
+const SECTIONS = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+];
+
+const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [active, setActive] = useState("about");
 
   const nameParts = PERSONAL_INFO.name.split(" ");
   const firstName = nameParts[0] || PERSONAL_INFO.name;
@@ -18,8 +27,27 @@ const Navbar: React.FC<NavbarProps> = ({ isDarkTheme, toggleTheme }) => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Highlight the link for whichever section crosses the middle of the viewport.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    SECTIONS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   const scrollTo = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -32,73 +60,63 @@ const Navbar: React.FC<NavbarProps> = ({ isDarkTheme, toggleTheme }) => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "glass-panel py-3 px-6 shadow-xl"
-          : "bg-transparent py-6 px-10"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled ? "nav-solid py-3" : "py-6"
       }`}
     >
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-emerald-400 to-amber-600 rounded-lg flex items-center justify-center font-bold text-white shadow-lg">
+      <div
+        aria-hidden="true"
+        className="page-progress absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-emerald-400 to-amber-400"
+      />
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <a href="#about" onClick={scrollTo("about")} className="group flex items-center gap-3">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-stone-900/20 dark:border-stone-50/20 font-display text-sm font-semibold text-stone-900 dark:text-stone-50 transition-transform duration-700 group-hover:rotate-[360deg]">
             {firstName.charAt(0)}
-          </div>
-          <span className="font-bold text-xl tracking-tight hidden sm:block text-slate-900 dark:text-white">
+            {lastInitial}
+            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
+          <span className="hidden sm:block font-display text-xl tracking-tight text-stone-900 dark:text-stone-50">
             {firstName}
             {lastInitial && ` ${lastInitial}`}
-            <span className="text-emerald-400">.</span>
+            <span className="text-emerald-500">.</span>
           </span>
-        </div>
+        </a>
 
         <div className="flex items-center gap-4 sm:gap-8">
-          <div className="hidden md:flex gap-4 sm:gap-8 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
-            <a
-              href="#about"
-              onClick={scrollTo("about")}
-              className="hover:text-emerald-400 transition-colors"
-            >
-              About
-            </a>
-            <a
-              href="#skills"
-              onClick={scrollTo("skills")}
-              className="hover:text-emerald-400 transition-colors"
-            >
-              Skills
-            </a>
-            <a
-              href="#experience"
-              onClick={scrollTo("experience")}
-              className="hover:text-emerald-400 transition-colors"
-            >
-              Experience
-            </a>
-            <a
-              href="#projects"
-              onClick={scrollTo("projects")}
-              className="hover:text-emerald-400 transition-colors"
-            >
-              Projects
-            </a>
-            {/* <a
-              href="#contact"
-              onClick={scrollTo("contact")}
-              className="hover:text-emerald-400 transition-colors"
-            >
-              Contact
-            </a> */}
+          <div className="hidden md:flex gap-7 font-mono text-[11px] uppercase tracking-[0.2em]">
+            {SECTIONS.map(({ id, label }, i) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={scrollTo(id)}
+                aria-current={active === id ? "true" : undefined}
+                className={`group relative py-1 transition-colors ${
+                  active === id
+                    ? "text-stone-900 dark:text-stone-50"
+                    : "text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-50"
+                }`}
+              >
+                <span className="mr-1.5 text-emerald-700 dark:text-emerald-400">0{i + 1}</span>
+                {label}
+                <span
+                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-emerald-500 transition-transform duration-500 ${
+                    active === id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
+              </a>
+            ))}
           </div>
 
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-xl glass-panel hover:bg-slate-200 dark:hover:bg-slate-800 transition-all text-slate-600 dark:text-amber-400"
-            aria-label="Toggle theme"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-900/15 dark:border-stone-50/15 text-stone-700 dark:text-amber-300 transition-all duration-500 hover:rotate-45 hover:border-emerald-500"
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
           >
-            {isDarkTheme ? (
+            {isDark ? (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -119,8 +137,8 @@ const Navbar: React.FC<NavbarProps> = ({ isDarkTheme, toggleTheme }) => {
             ) : (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"

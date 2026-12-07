@@ -1,40 +1,46 @@
 import React, { useState } from "react";
 import { PROJECTS, ICONS } from "../constants";
 import { Project } from "../types";
+import SectionHeader from "./SectionHeader";
+import { cssVars } from "./SplitText";
 
-const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
+const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const descriptionLimit = 120;
   const isLongDescription = project.description.length > descriptionLimit;
 
   return (
-    <div className="group relative glass-panel rounded-3xl overflow-hidden hover:border-emerald-500/30 transition-all hover:-translate-y-2 shadow-lg flex flex-col h-full">
-      <div className="relative h-48 overflow-hidden shrink-0">
+    <article className="card spotlight group flex h-full flex-col">
+      {/* Image drifts inside its frame as the card scrolls past */}
+      <div data-scroll className="relative h-56 shrink-0 overflow-hidden md:h-64">
         <img
           src={project.imageUrl}
           alt={project.title}
-          className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+          className="parallax-img h-full w-full object-cover grayscale group-hover:grayscale-0"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-slate-950 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/10 to-transparent dark:from-ink dark:via-ink/10" />
+        <span className="absolute left-6 top-5 rounded-full bg-paper/80 px-3 py-1 font-mono text-xs tracking-[0.2em] text-stone-700 backdrop-blur dark:bg-ink/70 dark:text-stone-300">
+          P/{String(index + 1).padStart(2, "0")}
+        </span>
       </div>
 
-      <div className="p-8 flex flex-col flex-grow">
-        <div className="flex gap-2 mb-4">
+      <div className="flex flex-grow flex-col p-8">
+        <div className="mb-4 flex flex-wrap gap-2">
           {project.stack.slice(0, 3).map((s) => (
             <span
               key={s}
-              className="text-[10px] uppercase tracking-widest font-bold px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded"
+              className="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400"
             >
               {s}
             </span>
           ))}
         </div>
 
-        <h3 className="text-2xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">
+        <h3 className="mb-3 font-display text-2xl md:text-3xl leading-tight tracking-tight text-stone-900 transition-colors group-hover:text-emerald-700 dark:text-stone-50 dark:group-hover:text-emerald-400">
           {project.title}
         </h3>
 
-        <div className="text-slate-600 dark:text-slate-400 text-sm mb-4 leading-relaxed">
+        <div className="mb-4 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
           {isExpanded || !isLongDescription ? (
             <p>{project.description}</p>
           ) : (
@@ -44,41 +50,33 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
           {isLongDescription && (
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="mt-2 text-emerald-600 dark:text-emerald-400 font-bold hover:text-emerald-500 transition-colors text-xs inline-flex items-center gap-1"
+              aria-expanded={isExpanded}
+              className="mt-2 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.15em] text-emerald-700 transition-colors hover:text-emerald-500 dark:text-emerald-400"
             >
-              {isExpanded ? (
-                <>
-                  See Less <span className="rotate-180">▼</span>
-                </>
-              ) : (
-                <>
-                  See More <span>▼</span>
-                </>
-              )}
+              {isExpanded ? "See Less" : "See More"}
+              <span className={`inline-block transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}>▾</span>
             </button>
           )}
         </div>
 
-        <div className="space-y-2 mb-8 flex-grow">
+        <ul className="mb-8 flex-grow space-y-2">
           {project.contributions.map((c, i) => (
-            <div
-              key={i}
-              className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-300"
-            >
-              <span className="text-emerald-500">•</span>
+            <li key={i} className="flex items-start gap-3 text-sm text-stone-600 dark:text-stone-300">
+              <span className="mt-2 h-px w-3 shrink-0 bg-emerald-500" />
               <span>{c}</span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <div className="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div className="mt-auto flex items-center justify-between border-t border-stone-900/10 pt-5 dark:border-stone-50/10">
           {project.github && !project.isProprietary && (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 dark:text-slate-500 hover:text-emerald-500 dark:hover:text-white transition-colors"
+              className="text-stone-500 transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
               id={`github-link-${project.id}`}
+              aria-label={`${project.title} on GitHub`}
             >
               <ICONS.Github />
             </a>
@@ -88,40 +86,43 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold text-sm hover:underline"
+              className="group/link ml-auto inline-flex items-center gap-2 text-sm font-semibold text-stone-900 transition-colors hover:text-emerald-700 dark:text-stone-50 dark:hover:text-emerald-400"
               id={`project-link-${project.id}`}
             >
-              Check it out <ICONS.External />
+              Check it out
+              <span className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
+                <ICONS.External />
+              </span>
             </a>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
 const Projects: React.FC = () => {
   return (
-    <section
-      id="projects"
-      className="py-24 px-6 bg-slate-50 dark:bg-slate-950 transition-colors"
-    >
+    <section id="projects" className="relative py-28 md:py-40 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-end mb-16">
-          <div>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">
-              Featured Coding Experience
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 max-w-md">
-              A selection of technical projects across AI, Web, and
-              Infrastructure.
-            </p>
-          </div>
-        </div>
+        <SectionHeader
+          index="05"
+          label="Projects"
+          title="Featured Coding"
+          accent="Experience"
+          intro="A selection of production and personal projects across e-commerce, internal tools, and the web."
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+          {PROJECTS.map((project, i) => (
+            <div
+              key={project.id}
+              data-reveal
+              style={cssVars({ "--d": (i % 2) * 150 })}
+              className={i % 2 === 1 ? "md:mt-24" : ""}
+            >
+              <ProjectCard project={project} index={i} />
+            </div>
           ))}
         </div>
       </div>

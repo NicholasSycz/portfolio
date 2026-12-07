@@ -1,5 +1,5 @@
 import React from "react";
-import { Project, SkillCategory, SkillLevel, WorkExperience, Education } from "./types";
+import { Project, SkillCategory, WorkExperience, Education } from "./types";
 
 const VITE_RESUME = (import.meta as any).env?.VITE_RESUME_URL as
   | string
@@ -7,70 +7,101 @@ const VITE_RESUME = (import.meta as any).env?.VITE_RESUME_URL as
 
 export const PERSONAL_INFO = {
   name: "Nick Sycz",
-  title: "Full Stack Engineer",
+  title: "Full-Stack Software Engineer",
   location: "Kanagawa, Japan",
   email: "n.g.sycz@gmail.com",
   github: "https://github.com/nicholassycz",
   linkedin: "https://linkedin.com/in/nicholas-sycz",
   resumeUrl:
     "https://1drv.ms/w/c/7a8cd68d43a8a681/IQTPWV9p_FjqRIS-GEla3F_0AfT95R05-5whOMAaQXQw0Ig?em=2",
-  summary: "Developer passionate about crafting intuitive interfaces and the systems behind them.",
+  summary:
+    "Full-stack software engineer with 7+ years of experience developing production applications, REST APIs, e-commerce platforms, and internal business systems. Experienced with React, TypeScript, C#/.NET, and PHP/Laravel, with strengths in payment integrations, application security, performance optimization, and automated testing.",
 };
 
 export const WORK_HISTORY: WorkExperience[] = [
   {
+    id: "w0",
+    company: "Tangle Inc.",
+    role: "Senior Software Engineer (Contract)",
+    location: "Hybrid – Tokyo, Japan",
+    start: "Oct 2026",
+    end: "Present",
+    description: "Payment, booking, and partner integrations across a Laravel API, Next.js web applications, and React Native mobile apps.",
+    // Integrations, Stripe, tests, security, B2B tooling
+    siteHighlights: [0, 2, 3, 5, 7],
+    achievements: [
+      "Led integrations for hotel inventory (Temairazu) and activity ticketing (Linktivity) across Laravel APIs, Next.js web applications, and React Native apps; designed data models, API workflows, and background synchronization jobs.",
+      "Took ownership of an unfinished third-party activity ticketing integration across Laravel, Next.js, and React Native; implemented partner change-review controls ahead of release.",
+      "Developed and stabilized Stripe payment, cancellation, refund, and webhook workflows, correcting cases involving charges without bookings and incorrect or silently failed refunds.",
+      "Expanded automated tests for a third-party ticketing integration from 3 to approximately 250, improving validation of payment, refund, booking, and business-critical workflows.",
+      "Established automated testing and CI workflows across backend, web, and mobile applications using PHPUnit, Vitest, Playwright, Jest, Maestro, and GitHub Actions.",
+      "Resolved authentication and authorization vulnerabilities affecting privileged API endpoints and access to sensitive booking information, and hardened API error handling.",
+      "Added request correlation IDs, structured logs, and Sentry context to improve diagnostics; identified middleware that misreported application errors as authentication failures.",
+      "Developed initial B2B hotel distribution tooling: a Next.js staff dashboard, Firebase authentication, role-restricted APIs, and encrypted hotel credentials.",
+      "Implemented multi-currency functionality across API, web, and mobile applications and improved navigation and campaign landing pages.",
+    ],
+  },
+  {
     id: "w1",
-    company: "Benco Dental",
-    role: "Software Engineer",
-    start: "Apr 2021",
-    end: "Dec 2025",
-    description: "Developed and maintained a large-scale e-commerce platform that specialized in providing essential (and non-essential) products for dental offices nation-wide.",
-    achievements: [],
+    company: "College Recruiter",
+    role: "Software Engineer (Contract)",
+    location: "Remote",
+    start: "Apr 2026",
+    end: "Aug 2026",
+    description: "Data collection and scraper systems built on .NET, JavaScript, and Selenium.",
+    achievements: [
+      "Maintained and troubleshot .NET and JavaScript systems supporting Selenium-based data collection and scraper workflows.",
+      "Monitored production logs, investigated scraper failures, and supported operational stability.",
+    ],
   },
   {
     id: "w2",
-    company: "Anovaa/Entech",
-    role: "Software Developer",
-    start: "Jul 2019",
-    end: "Apr 2021",
-    description: "Developed and maintained a large-scale e-commerce platform that specialized in providing essential (and non-essential) products for dental offices nation-wide.",
-    achievements: [],
+    company: "Benco Dental",
+    role: "Software Engineer",
+    location: "USA – Remote",
+    start: "Apr 2021",
+    end: "Nov 2025",
+    description: "Built and maintained the e-commerce platform that supplies dental offices across the US.",
+    achievements: [
+      "Designed and developed a full-stack pricing management application with minimum-price enforcement, approval workflows, and audit trails, enabling sales teams to manage pricing exceptions.",
+      "Introduced Redis caching for frequently accessed homepage APIs, eliminating an approximately 8-second database operation.",
+      "Implemented Elasticsearch search enhancements that reduced search time by approximately 50%.",
+      "Built and modernized React/Redux e-commerce features for customer accounts, product discovery, ordering, and pricing workflows, improving component reuse and maintainability.",
+      "Created Playwright and Artillery performance monitoring workflows to measure Largest Contentful Paint, surface bottlenecks, and capture failed-run screenshots.",
+      "Wrote unit and integration tests using Vitest, xUnit, Moq, and Playwright, including coverage that detected a purchasing-workflow regression.",
+      "Developed internal product comparison and bulk import capabilities across React, C#/.NET services, and SQL Server.",
+    ],
   },
   {
     id: "w3",
-    company: "Dunham's Sports",
-    role: "Team Member",
-    start: "Nov 2014",
-    end: "Jul 2019",
-    description: "A sporting goods discounter store. Big names. Low prices.",
-    achievements: ["Trainer of new employees", "Stock boy", "Cashier", "Janitor", "Customer service"],
+    company: "Anovaa",
+    role: "Software Developer",
+    location: "Malvern, PA, USA",
+    start: "Jul 2019",
+    end: "Apr 2021",
+    description: "Client-facing web development and a loan origination platform.",
+    achievements: [
+      "Built and maintained client-facing landing pages using C# Razor, HTML, CSS, jQuery, and MySQL.",
+      "Contributed React, C#, and MariaDB functionality to a loan origination platform and supported application debugging and maintenance.",
+    ],
   },
-  {
-    id: "w4",
-    company: "McNaughton Bros",
-    role: "Mover",
-    start: "Jun 2012",
-    end: "Apr 2014",
-    description: "An Indiana, PA moving company specializing in residential and commercial relocations.",
-    achievements: ["Packer", "Loader", "Heavy lifter"],
-  }
 ];
 
 export const EDUCATION_HISTORY: Education[] = [
   {
     id: "e1",
     school: "Indiana University of Pennsylvania",
-    degree: "Bachelor's Degree in Computer Science",
-    period: "2014 - 2018",
+    degree: "B.A. Computer Science",
+    period: "Graduated Dec 2018",
     level: 'higher',
-    description: "Focused on software development, algorithms, data structures, and computer systems. Completed multiple projects involving General development in Java, JavaScript, Python, COBOL, databases, and applied programming.",
+    description: "Focused on software development, algorithms, data structures, and computer systems. Built projects in Java, JavaScript, Python, COBOL, and SQL.",
     highlights: ["GPA: 3.8/4.0", "Magna Cum Laude", "Cum Laude", "Provost's Scholar", "Dean's List (all semesters)"]
   },
   {
     id: "e2",
     school: "Indiana University of Pennsylvania",
-    degree: "Bachelor's Degree in Criminology",
-    period: "2010 - 2014",
+    degree: "B.A. Criminology",
+    period: "Graduated Dec 2018",
     level: 'higher',
     description: "Developed strong analytical and research skills through coursework in criminal behavior, statistics, forensics and investigative methodology. Built a foundation in evidence-based problem solving.",
     highlights: ["GPA: 3.8/4.0", "Magna Cum Laude", "Cum Laude", "Provost's Scholar", "Dean's List (all semesters)"]
@@ -78,39 +109,44 @@ export const EDUCATION_HISTORY: Education[] = [
   {
     id: "e3",
     school: "Pennsylvania Highlands Community College",
-    degree: "Associate's Degree in Criminal Justice",
-    period: "2018 - 2020",
+    degree: "A.S. Criminal Justice / Police Science",
+    period: "Graduated Dec 2014",
     level: 'intermediate',
     description: "Expanded on foundational criminal justice concepts with coursework in legal studies, public policy, and applied justice systems. Strengthened communication and analytical reasoning skills.",
     highlights: ["Dean's List (all semesters)"]
   },
-  {
-    id: "e4", 
-    school: "Bishop McCort Catholic High School",
-    degree: "Highschool Diploma",
-    period: "2007 - 2011",
-    level: 'basic',
-    description: "Completed a college-preparatory curriculum with involvement in drama club, athletics, and academic honors.",
-    highlights: ["Honor Roll (all semesters)", "Varsity Cross Country Team Member", "Drama Club Member"]
-  }
 ];
 
 export const PROJECTS: Project[] = [
   {
+    id: "5",
+    title: "Benco Dental | Pricing Management Application",
+    description:
+      "A full-stack internal application that lets sales teams manage pricing exceptions, with minimum-price enforcement, approval workflows, and audit trails.",
+    stack: ["React", "C#", ".NET", "SQL Server"],
+    imageUrl: "https://picsum.photos/800/600?random=5",
+    contributions: [
+      "Designed and developed the application end to end, from SQL Server data model to C#/.NET services and React UI.",
+      "Enforced minimum prices with approval workflows so exceptions are reviewed before they reach customers.",
+      "Recorded every pricing change in an audit trail for accountability and reporting.",
+    ],
+    isProprietary: true,
+  },
+  {
     id: "1",
     title: "Benco Dental | shop.benco.com",
     description:
-      "Benco's flagship e-commerce platform supporting product search, purchasing workflows, order history and subscription workflows, and internal analytic and price manipulation tools.",
-    stack: ["React", "TypeScript", "C#", ".NET Core"],
+      "Benco's flagship e-commerce platform supporting product search, purchasing, order history, subscriptions, and internal analytics and pricing tools.",
+    stack: ["React", "TypeScript", "C#", ".NET Core", "Redis", "Elasticsearch"],
     imageUrl: "https://picsum.photos/800/600?random=1",
     link: "https://shop.benco.com",
     contributions: [
-      "Researched and implemented major improvements to the dashboards load and responsive times in an effort to reach the standard LCP time of under 2.5 seconds.",
-      "Built a full test suite using artillery testing and playwright testing that utilized artillery metrics for our team to validate changes during our effort to reduce LCP time.",
-      "Improved unintuitive backend API performance and reliability using modern .NET and LINQ features.",
-      "Created reliably reusable and modular React components to standardize the UI/UX as we convert from a Razor frontend to a React frontend.",
+      "Introduced Redis caching for frequently accessed homepage APIs, eliminating an approximately 8-second database operation.",
+      "Implemented Elasticsearch search enhancements that reduced search time by approximately 50%.",
+      "Built Playwright and Artillery performance monitoring to measure Largest Contentful Paint against the 2.5-second target, surface bottlenecks, and capture failed-run screenshots.",
+      "Built and modernized React/Redux features for customer accounts, product discovery, ordering, and pricing while migrating from a Razor frontend to React.",
+      "Wrote unit and integration tests with Vitest, xUnit, Moq, and Playwright, including coverage that caught a purchasing-workflow regression.",
       "Collaborated across multiple teams to support major releases and build mission critical features for the sales and analytics teams.",
-      "Implemented analytic features so that our sales team can more quickly identify their customers’ needs and evaluate self performance.",
     ],
     isProprietary: true,
   },
@@ -118,13 +154,43 @@ export const PROJECTS: Project[] = [
     id: "2",
     title: "Benco Dental | Internal Product Comparison Tool",
     description:
-      "A tool used by sales and analytics teams to compare competitor products against Benco’s catalog, streamline quoting, and generating accurate product substitutions.",
-    stack: ["C#", "jQuery", "MySQL", "LINQ"],
+      "A tool used by sales and analytics teams to compare competitor products against Benco’s catalog, streamline quoting, and generate accurate product substitutions.",
+    stack: ["React", "C#", ".NET", "SQL Server", "LINQ"],
     imageUrl: "https://picsum.photos/800/600?random=2",
     contributions: [
-      "Implemented product number sanitization logic to guarantee consistent comparisons and prevent downstream failures.",
-      "Refactored service layers and implemented LINQ query, reducing mismatched data and improving report accuracy.",
-      "Improved frontend workflow by validating inputs client-side, preventing invalid submissions, further smoothing out the user experience."
+      "Developed product comparison and bulk import capabilities across React, C#/.NET services, and SQL Server.",
+      "Implemented product number sanitization logic to ensure consistent comparisons and prevent downstream failures.",
+      "Refactored service layers and implemented LINQ queries, reducing mismatched data and improving report accuracy.",
+      "Improved frontend workflow by validating inputs client-side, preventing invalid submissions."
+    ],
+    isProprietary: true,
+  },
+  {
+    id: "4",
+    title: "Job Journey",
+    description:
+      "A self-hosted, multi-tenant job application tracker for recording applications, interviews, ghostings and follow-ups, with analytics on application status and pacing.",
+    stack: ["React", "TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL"],
+    imageUrl: "https://picsum.photos/800/600?random=4",
+    github: "https://github.com/NicholasSycz/job-tracking-app",
+    contributions: [
+      "Built a multi-tenant tracker with React, TypeScript, Node.js/Express, Prisma, PostgreSQL, JWT authentication, and REST APIs.",
+      "Implemented interview and application tracking plus analytics on application statuses and pacing.",
+      "Deployed the frontend and API on a self-hosted Raspberry Pi using Nginx and PostgreSQL.",
+      "Planned: a browser extension for saving job postings and setting reminders."
+    ],
+    isProprietary: false,
+  },
+  {
+    id: "6",
+    title: "Side-Scroller 2D Game",
+    description:
+      "An original, story-driven fantasy side-scroller, currently in progress in a private repository.",
+    stack: ["Phaser", "TypeScript", "Vite"],
+    imageUrl: "https://picsum.photos/800/600?random=6",
+    contributions: [
+      "Developing gameplay with Phaser, TypeScript, and Vite.",
+      "Organizing development through GitHub issues and milestones.",
     ],
     isProprietary: true,
   },
@@ -132,68 +198,87 @@ export const PROJECTS: Project[] = [
     id: "3",
     title: "Personal Portfolio Website",
     description:
-      "A personal portfolio website to showcase my projects, skills, and life experience as a full stack engineer.",
+      "A personal portfolio website to showcase my projects, skills, and life experience as a full-stack engineer.",
     stack: ["React", "TypeScript", "Tailwind CSS"],
     imageUrl: "https://picsum.photos/800/600?random=3",
     github: "https://github.com/NicholasSycz/portfolio",
     contributions: [
       "Designed and developed a responsive and visually appealing portfolio website using React and Tailwind CSS.",
-      "Implemented smooth scrolling and interactive elements to enhance user experience.",
-      "Optimized website performance for fast load times and SEO best practices."
+      "Built scroll-driven reveal, parallax, and timeline animations that respect reduced-motion settings."
     ],
     isProprietary: false,
   },
-    {
-    id: "4",
-    title: "Job Hunt Tracking Application",
-    description:
-      "A personal application designed to help record/manage and track job applications, interviews, ghostings and follow-ups.",
-    stack: ["React", "TypeScript", "Tailwind CSS"],
-    imageUrl: "https://picsum.photos/800/600?random=4",
-    github: "https://github.com/NicholasSycz/job-tracking-app", 
-    contributions: [
-      "Designed and developed a responsive an analytics-focused application using React and Tailwind CSS.",
-      "Implemented smooth user interactions and data visualization to enhance user experience.",
-      "Optimized application performance for fast load times and efficient data handling.",
-      "Not yet developed, but planning to include an extension for easy saving of job postings and reminders"
-    ],
-    isProprietary: false,
-  }
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    name: "Frontend",
-    skills: [
-      { name: "React", level: SkillLevel.Expert },
-      { name: "TypeScript", level: SkillLevel.Expert },
-      { name: "jQuery", level: SkillLevel.Expert },
-      { name: "Razor", level: SkillLevel.Expert },
-      { name: "Sass", level: SkillLevel.Advanced },
-    ],
+    name: "Languages",
+    skills: ["C#", "TypeScript", "JavaScript", "PHP", "SQL"].map((name) => ({ name })),
   },
   {
-    name: "Backend & DB",
+    name: "Backend & Data",
     skills: [
-      { name: "C#", level: SkillLevel.Expert },
-      { name: "Node.js", level: SkillLevel.Advanced },
-      { name: "MySQL", level: SkillLevel.Advanced },
-      { name: "PostgreSQL", level: SkillLevel.Advanced },
-    ],
+      "ASP.NET Core", "ASP.NET MVC", ".NET", "Laravel", "Node.js", "Express",
+      "SQL Server", "MySQL", "PostgreSQL", "Redis", "Elasticsearch", "REST APIs",
+    ].map((name) => ({ name })),
   },
   {
-    name: "Testing & Tools",
+    name: "Frontend & Mobile",
+    skills: ["React", "Next.js", "React Native", "Redux Toolkit", "Tailwind CSS", "HTML", "CSS"].map((name) => ({ name })),
+  },
+  {
+    name: "Testing & DevOps",
     skills: [
-      { name: "Playwright", level: SkillLevel.Advanced },
-      { name: "Artillery", level: SkillLevel.Intermediate },
-      { name: "Jest/Vi", level: SkillLevel.Advanced },
-      { name: "xUnit/NUnit", level: SkillLevel.Expert },
-      { name: "Postman", level: SkillLevel.Expert },
-      { name: "SQL Server", level: SkillLevel.Expert },
-      { name: "Linq", level: SkillLevel.Advanced },
-    ]
-  }
+      "PHPUnit", "xUnit", "Vitest", "Jest", "Playwright", "Selenium",
+      "Maestro", "GitHub Actions", "PHPStan", "Git",
+    ].map((name) => ({ name })),
+  },
+  {
+    name: "Integrations & Monitoring",
+    skills: ["Stripe", "Firebase Authentication", "Sentry", "Structured logging"].map((name) => ({ name })),
+  },
 ];
+
+/**
+ * Resume-only content, combined from the general and .NET resumes. Experience and
+ * skills on the resume come from WORK_HISTORY and SKILL_CATEGORIES above.
+ */
+export const RESUME = {
+  fullName: "Nicholas Gabriel Sycz",
+  title: "Senior Full-Stack Software Engineer",
+  summary:
+    "Full-stack software engineer with 7+ years building and supporting production web applications, REST APIs, e-commerce platforms, and database-driven business systems. Nearly five years of experience with C#, ASP.NET/.NET, React, TypeScript, and SQL Server at Benco Dental, delivering pricing workflows, internal tools, and measurable performance improvements. Also experienced with PHP/Laravel, with recent work spanning payment integrations, application security, production troubleshooting, and automated testing across web, mobile, and backend applications.",
+  projects: [
+    {
+      name: "Job Journey",
+      link: "https://github.com/NicholasSycz/job-tracking-app",
+      bullets: [
+        "Built a multi-tenant job application tracker with React, TypeScript, Node.js/Express, Prisma, PostgreSQL, JWT authentication, and REST APIs.",
+        "Implemented interview and application tracking, with analytics on application statuses and pacing.",
+        "Deployed the frontend and API on a self-hosted Raspberry Pi using Nginx and PostgreSQL.",
+      ],
+    },
+    {
+      name: "Side-Scroller 2D Game",
+      note: "Private repo (in progress)",
+      bullets: [
+        "Developing an original story-driven fantasy game using Phaser, TypeScript, and Vite; organizing gameplay development through GitHub issues and milestones.",
+      ],
+    },
+  ] as { name: string; link?: string; note?: string; bullets: string[] }[],
+  education: [
+    {
+      school: "Indiana University of Pennsylvania",
+      credential: "B.A. Computer Science; B.A. Criminology",
+      date: "Dec 2018",
+    },
+    {
+      school: "Pennsylvania Highlands Community College",
+      credential: "A.S. Criminal Justice / Police Science",
+      date: "Dec 2014",
+    },
+  ],
+};
 
 export const ICONS = {
   Github: () => (

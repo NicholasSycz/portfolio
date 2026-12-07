@@ -17,8 +17,11 @@ export interface WorkExperience {
   role: string;
   start: string;
   end: string;
+  location?: string;
   description: string;
   achievements: string[];
+  /** Indexes into `achievements` to show on the site; the resume always shows them all. */
+  siteHighlights?: number[];
   logo?: string;
 }
 
@@ -34,7 +37,7 @@ export interface Education {
 
 export interface SkillCategory {
   name: string;
-  skills: { name: string; level: number }[];
+  skills: { name: string; level?: number }[];
 }
 
 export interface ChatMessage {

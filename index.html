@@ -2,80 +2,221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-P5PGJXLX');</script>
-    <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nick Sycz | Software Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
         darkMode: 'class',
         theme: {
           extend: {
             colors: {
-              slate: {
-                950: '#020617',
-              }
-            }
+              slate: { 950: '#020617' },
+              paper: '#f3efe6',
+              ink: '#0b0c0b',
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
+              mono: ['"Fira Code"', 'ui-monospace', 'monospace'],
+            },
           }
         }
       }
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
+        :root {
+            --ease-out: cubic-bezier(.16, 1, .3, 1);
+            --hairline: rgba(28, 25, 23, .12);
+            --card-bg: rgba(255, 255, 255, .55);
+            --glow: rgba(4, 120, 87, .10);
         }
-        .font-mono {
-            font-family: 'Fira Code', monospace;
+        .dark {
+            --hairline: rgba(250, 250, 249, .08);
+            --card-bg: rgba(255, 255, 255, .025);
+            --glow: rgba(52, 211, 153, .12);
         }
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 0, 0, 0.05);
+        html { scroll-behavior: smooth; }
+        body { transition: background-color .5s, color .5s; }
+        .font-display { letter-spacing: -0.02em; }
+
+        /* ---------- Surfaces ---------- */
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--hairline);
+            border-radius: 1.25rem;
+            transition: border-color .5s, transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
         }
-        .dark .glass-panel {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+        .card:hover {
+            border-color: rgba(52, 211, 153, .35);
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35);
         }
-        .gradient-text {
-            background: linear-gradient(to right, #10b981, #f59e0b);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        /* Cursor-following light; ScrollEffects sets --mx / --my */
+        .spotlight::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .4s;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 45%);
         }
-        @keyframes blob {
-            0% { transform: translate(0px, 0px) scale(1); }
-            33% { transform: translate(30px, -50px) scale(1.1); }
-            66% { transform: translate(-20px, 20px) scale(0.9); }
-            100% { transform: translate(0px, 0px) scale(1); }
+        .spotlight:hover::after { opacity: 1; }
+        .nav-solid {
+            background: rgba(243, 239, 230, .8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--hairline);
         }
-        .animate-blob {
-            animation: blob 7s infinite alternate;
+        .dark .nav-solid { background: rgba(11, 12, 11, .75); }
+        .text-stroke { color: transparent; -webkit-text-stroke: 1px currentColor; }
+        .bg-columns {
+            background-image: linear-gradient(to right, var(--hairline) 1px, transparent 1px);
+            background-size: calc(100% / 6) 100%;
+            border-right: 1px solid var(--hairline);
         }
-        .animation-delay-2000 { animation-delay: 2s; }
-        .animation-delay-4000 { animation-delay: 4s; }
-        
-        ::-webkit-scrollbar {
-          width: 8px;
+        .grain {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: .06;
+            mix-blend-mode: multiply;
         }
-        ::-webkit-scrollbar-track {
-          background: transparent;
+        .dark .grain { mix-blend-mode: screen; opacity: .035; }
+
+        /* ---------- Reveal on scroll (ScrollEffects adds .is-visible) ---------- */
+        [data-reveal] {
+            opacity: 0;
+            transform: translate3d(0, 40px, 0);
+            transition: opacity .9s var(--ease-out), transform 1.1s var(--ease-out);
+            transition-delay: calc(var(--d, 0) * 1ms);
         }
-        ::-webkit-scrollbar-thumb {
-          background: #334155;
-          border-radius: 10px;
+        [data-reveal="left"] { transform: translate3d(-60px, 0, 0); }
+        [data-reveal="right"] { transform: translate3d(60px, 0, 0); }
+        [data-reveal="line"] { opacity: 1; transform: scaleX(0); transform-origin: left; }
+        [data-reveal="split"] { opacity: 1; transform: none; }
+        [data-reveal].is-visible { opacity: 1; transform: none; }
+
+        .split-word {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            padding: 0 .06em .12em 0;
+            margin-bottom: -.12em;
         }
-        .dark ::-webkit-scrollbar-thumb {
-          background: #1e293b;
+        .split-word > span {
+            display: inline-block;
+            transform: translate3d(0, 110%, 0) rotate(4deg);
+            transform-origin: left bottom;
+            transition: transform 1.1s var(--ease-out);
+            transition-delay: calc(var(--i, 0) * 70ms + var(--d, 0) * 1ms);
         }
+        .is-visible .split-word > span { transform: none; }
+
+        .chip {
+            opacity: 0;
+            transform: translate3d(0, 10px, 0);
+            transition: opacity .6s var(--ease-out), transform .6s var(--ease-out), color .3s, border-color .3s;
+            transition-delay: calc(var(--i, 0) * 45ms + 350ms), calc(var(--i, 0) * 45ms + 350ms), 0s, 0s;
+        }
+        .is-visible .chip { opacity: 1; transform: none; }
+
+        /* ---------- Scroll-linked (ScrollEffects sets --p on each [data-scroll]) ---------- */
+        .parallax { transform: translate3d(0, calc(var(--p, 0) * var(--speed, 100) * 1px), 0); will-change: transform; }
+        .hero-exit {
+            transform: translate3d(0, calc(var(--p, 0) * -90px), 0);
+            opacity: calc(1 - var(--p, 0) * 1.5);
+        }
+        .marquee-row { will-change: transform; white-space: nowrap; }
+        .marquee-row.forward { transform: translate3d(calc(var(--p, 0) * -35%), 0, 0); }
+        .marquee-row.backward { transform: translate3d(calc(-35% + var(--p, 0) * 35%), 0, 0); }
+        .timeline-fill { transform: scaleY(var(--p, 0)); transform-origin: top; }
+        .timeline-dot { transition: background-color .6s, border-color .6s, box-shadow .6s; transition-delay: .25s; }
+        [data-reveal].is-visible .timeline-dot {
+            background-color: #34d399;
+            border-color: #34d399;
+            box-shadow: 0 0 0 6px rgba(52, 211, 153, .15);
+        }
+        .parallax-img {
+            transform: translate3d(0, calc((var(--p, .5) - .5) * -60px), 0) scale(1.18);
+            transition: filter .7s;
+            will-change: transform;
+        }
+        .page-progress { transform: scaleX(var(--page-progress, 0)); transform-origin: left; }
+        .glow-drift { transform: translate3d(0, calc(var(--page-progress, 0) * 70vh), 0); }
+
+        @keyframes scrollcue {
+            0% { transform: scaleY(0); transform-origin: top; }
+            45% { transform: scaleY(1); transform-origin: top; }
+            55% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+        .scroll-cue-line::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: currentColor;
+            animation: scrollcue 2.2s var(--ease-out) infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            [data-reveal], .split-word > span, .chip {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .parallax, .hero-exit, .marquee-row, .glow-drift, .card:hover { transform: none !important; }
+            .hero-exit { opacity: 1 !important; }
+            .parallax-img { transform: scale(1.05) !important; }
+            .timeline-fill { transform: none !important; }
+            .scroll-cue-line::after { animation: none; }
+            .resume-dialog[open], .resume-dialog[open]::backdrop { animation: none !important; }
+        }
+
+        /* ---------- Resume popup ---------- */
+        .resume-dialog {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            width: 100%;
+            max-width: min(60rem, calc(100vw - 2rem));
+            max-height: calc(100dvh - 2rem);
+            overflow: hidden;
+        }
+        .resume-dialog::backdrop {
+            background: rgba(11, 12, 11, .55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .resume-dialog[open] { animation: dialog-in .55s var(--ease-out); }
+        .resume-dialog[open]::backdrop { animation: backdrop-in .4s ease-out; }
+        @keyframes dialog-in { from { opacity: 0; transform: translate3d(0, 28px, 0) scale(.98); } }
+        @keyframes backdrop-in { from { opacity: 0; } }
+
+        /* ---------- Printing the resume page ---------- */
+        @media print {
+            @page { margin: 10mm 12mm; }
+            html, body { background: #fff !important; }
+            .resume-sheet { box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
+            .resume-sheet { zoom: .86; }
+            .resume-sheet section { margin-top: 1.4rem; }
+            .resume-bullets > li + li { margin-top: .2rem; }
+            /* Entries may split between bullets, but never mid-bullet or right after a heading. */
+            .resume-sheet li { break-inside: avoid; }
+            .resume-keep-with-next { break-inside: avoid; break-after: avoid; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #a8a29e; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #292524; }
     </style>
 <script type="importmap">
 {
@@ -89,11 +230,7 @@
 }
 </script>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 selection:bg-emerald-500/30">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P5PGJXLX"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+<body class="bg-paper dark:bg-ink text-stone-900 dark:text-stone-100 font-sans antialiased selection:bg-emerald-400/30">
     <div id="root"></div>
 <script type="module" src="/index.tsx"></script>
 </body>

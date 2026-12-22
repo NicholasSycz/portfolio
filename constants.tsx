@@ -1,10 +1,6 @@
 import React from "react";
 import { Project, SkillCategory, WorkExperience, Education } from "./types";
 
-const VITE_RESUME = (import.meta as any).env?.VITE_RESUME_URL as
-  | string
-  | undefined;
-
 export const PERSONAL_INFO = {
   name: "Nick Sycz",
   title: "Full-Stack Software Engineer",
@@ -12,8 +8,6 @@ export const PERSONAL_INFO = {
   email: "n.g.sycz@gmail.com",
   github: "https://github.com/nicholassycz",
   linkedin: "https://linkedin.com/in/nicholas-sycz",
-  resumeUrl:
-    "https://1drv.ms/w/c/7a8cd68d43a8a681/IQTPWV9p_FjqRIS-GEla3F_0AfT95R05-5whOMAaQXQw0Ig?em=2",
   summary:
     "Full-stack software engineer with 7+ years of experience developing production applications, REST APIs, e-commerce platforms, and internal business systems. Experienced with React, TypeScript, C#/.NET, and PHP/Laravel, with strengths in payment integrations, application security, performance optimization, and automated testing.",
 };
@@ -238,47 +232,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: ["Stripe", "Firebase Authentication", "Sentry", "Structured logging"].map((name) => ({ name })),
   },
 ];
-
-/**
- * Resume-only content, combined from the general and .NET resumes. Experience and
- * skills on the resume come from WORK_HISTORY and SKILL_CATEGORIES above.
- */
-export const RESUME = {
-  fullName: "Nicholas Gabriel Sycz",
-  title: "Senior Full-Stack Software Engineer",
-  summary:
-    "Full-stack software engineer with 7+ years building and supporting production web applications, REST APIs, e-commerce platforms, and database-driven business systems. Nearly five years of experience with C#, ASP.NET/.NET, React, TypeScript, and SQL Server at Benco Dental, delivering pricing workflows, internal tools, and measurable performance improvements. Also experienced with PHP/Laravel, with recent work spanning payment integrations, application security, production troubleshooting, and automated testing across web, mobile, and backend applications.",
-  projects: [
-    {
-      name: "Job Journey",
-      link: "https://github.com/NicholasSycz/job-tracking-app",
-      bullets: [
-        "Built a multi-tenant job application tracker with React, TypeScript, Node.js/Express, Prisma, PostgreSQL, JWT authentication, and REST APIs.",
-        "Implemented interview and application tracking, with analytics on application statuses and pacing.",
-        "Deployed the frontend and API on a self-hosted Raspberry Pi using Nginx and PostgreSQL.",
-      ],
-    },
-    {
-      name: "Side-Scroller 2D Game",
-      note: "Private repo (in progress)",
-      bullets: [
-        "Developing an original story-driven fantasy game using Phaser, TypeScript, and Vite; organizing gameplay development through GitHub issues and milestones.",
-      ],
-    },
-  ] as { name: string; link?: string; note?: string; bullets: string[] }[],
-  education: [
-    {
-      school: "Indiana University of Pennsylvania",
-      credential: "B.A. Computer Science; B.A. Criminology",
-      date: "Dec 2018",
-    },
-    {
-      school: "Pennsylvania Highlands Community College",
-      credential: "A.S. Criminal Justice / Police Science",
-      date: "Dec 2014",
-    },
-  ],
-};
 
 export const ICONS = {
   Github: () => (

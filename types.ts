@@ -20,7 +20,7 @@ export interface WorkExperience {
   location?: string;
   description: string;
   achievements: string[];
-  /** Indexes into `achievements` to show on the site; the resume always shows them all. */
+  /** Indexes into `achievements` to show on the site. */
   siteHighlights?: number[];
   logo?: string;
 }

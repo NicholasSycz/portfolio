@@ -239,19 +239,6 @@
         @keyframes dialog-in { from { opacity: 0; transform: translate3d(0, 28px, 0) scale(.98); } }
         @keyframes backdrop-in { from { opacity: 0; } }
 
-        /* ---------- Printing the resume page ---------- */
-        @media print {
-            @page { margin: 10mm 12mm; }
-            html, body { background: #fff !important; }
-            .resume-sheet { box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
-            .resume-sheet { zoom: .86; }
-            .resume-sheet section { margin-top: 1.4rem; }
-            .resume-bullets > li + li { margin-top: .2rem; }
-            /* Entries may split between bullets, but never mid-bullet or right after a heading. */
-            .resume-sheet li { break-inside: avoid; }
-            .resume-keep-with-next { break-inside: avoid; break-after: avoid; }
-        }
-
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #a8a29e; border-radius: 10px; }
